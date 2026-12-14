@@ -21,8 +21,14 @@ class BasePage:
         WebDriverWait(self.driver, time).until(expected_conditions.element_to_be_clickable(locator))
 
     @allure.step('Ожидаем открытия {number} окон вкладок')
-    def wait_number_of_windows (self, number, time):
+    def wait_number_of_windows(self, number, time):
         WebDriverWait(self.driver, time).until(expected_conditions.number_of_windows_to_be(number))
+
+    @allure.step('Переключение на другую вкладку')
+    def switch_to_new_window(self, old_windows):
+        new_window = [handle for handle in self.driver.window_handles
+                  if handle not in old_windows][0]
+        self.driver.switch_to.window(new_window)
 
     @allure.step('Ожидаем переход на страницу с адресом {url}')
     def wait_for_url(self, url, time):
@@ -42,7 +48,7 @@ class BasePage:
 
     @allure.step('Скроллим до элемента {locator}')
     def scroll_to_element(self,locator):
-       element = self.find_element(locator)
-       self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
+        element = self.find_element(locator)
+        self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
 
     

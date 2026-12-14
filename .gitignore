@@ -4,6 +4,7 @@ __pycache__/
 venv/
 .venv/
 allure_results/
+allure-results/
 .idea/
 .vscode/
 .coverage
