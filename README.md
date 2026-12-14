@@ -18,3 +18,4 @@
 4. conftest.py — общие настройки pytest.
 5. requirements.txt — зависимости проекта.
 6. .gitignore — список исключённых из Git файлов и директорий.
+
